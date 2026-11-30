@@ -72,8 +72,8 @@ A release creates the git tag `vX.Y.Z` and a GitHub release with release notes, 
 
 ## Dependency updates
 
-[Renovate](https://docs.renovatebot.com) keeps dependencies up to date (`renovate.json`). It runs self-hosted as a CronJob in [gitops-deployments](https://github.com/Sony2k20/gitops-deployments) (`app-of-apps/apps/renovate.yaml`), not as a GitHub Action or app. It opens PRs on Monday mornings for updates that are at least 3 days old.
+[Renovate](https://docs.renovatebot.com) keeps dependencies up to date (`renovate.json`). It runs self-hosted as a CronJob in [gitops-deployments](https://github.com/Sony2k20/gitops-deployments) (`app-of-apps/apps/renovate.yaml`), not as a GitHub Action or app. It opens PRs in the nightly run (03:00).
 
-- Updates that change the deployed app (Angular, Tailwind, PostCSS and runtime dependencies) are committed as `fix(deps)` and therefore create a patch release when merged. They are never merged automatically.
-- Minor/patch updates of dev tooling and GitHub Actions as well as the weekly lock file maintenance are committed as `chore(deps)` (no release) and merged automatically once CI is green.
+- Minor and patch updates and the weekly lock file maintenance are merged automatically once CI is green. Majors stay a PR.
+- Updates that change the deployed app (Angular, Tailwind, PostCSS and runtime dependencies) are committed as `fix(deps)` and therefore create a patch release when merged. Dev tooling and GitHub Actions are committed as `chore(deps)` (no release).
 - Angular majors and majors of the release tooling are only opened after approval in the Dependency Dashboard issue. Angular majors still need `ng update` migrations on the Renovate branch. TypeScript and zone.js are not updated separately; `ng update` moves them together with Angular.
