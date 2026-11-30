@@ -20,13 +20,7 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "Dev tooling (lint, format, test, release, CI actions) does not change the deployed app: automerge minor/patch once CI is green",
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
-    },
-    {
-      "matchManagers": ["github-actions"],
+      "description": "Automerge minor/patch once CI is green; majors stay a PR",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
     },
@@ -41,7 +35,7 @@
       ]
     },
     {
-      "description": "Packages that change the built app use fix(deps), which makes semantic-release publish a patch release and deploy it; no automerge",
+      "description": "Packages that change the built app use fix(deps), which makes semantic-release publish a patch release and deploy it",
       "matchPackageNames": [
         "@angular/**",
         "@angular-devkit/**",
@@ -51,8 +45,7 @@
         "@tailwindcss/**",
         "postcss"
       ],
-      "semanticCommitType": "fix",
-      "automerge": false
+      "semanticCommitType": "fix"
     },
     {
       "description": "Angular majors need `ng update` migrations: only create the PR after approval in the Dependency Dashboard",
