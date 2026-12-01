@@ -1,7 +1,7 @@
 {
   "name": "ng-web-portfolio",
   "version": "0.0.0-semantic-release",
-  "packageManager": "npm@11.21.3",
+  "packageManager": "npm@12.2.3",
   "scripts": {
     "ng": "ng",
     "start": "node scripts/ng-env.mjs serve",
